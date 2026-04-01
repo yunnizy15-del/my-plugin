@@ -1,71 +1,44 @@
-# my-plugin README
+# Edge LaTeX 复制助手
 
-This is the README for your extension "my-plugin". After writing up a brief description, we recommend including the following sections.
+这个扩展会在网页右上角放一个可拖动悬浮球 `TeX`：
 
-## Features
+- 先在网页中选中文字
+- 点击悬浮球
+- 自动复制选区内容，并尽量提取/清洗其中的 LaTeX 为 Word 更易识别的线性格式
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+## 已实现能力
 
-For example if there is an image subfolder under your extension project workspace:
+- 悬浮球可拖动，位置会记忆
+- 点击后读取当前选区
+- 优先提取 MathJax/KaTeX 中常见的 `annotation` LaTeX 源码
+- 自动做一层 Word 兼容化处理（如 `\dfrac -> \frac`、去掉 `\left \right`、常见数学 Unicode 转 LaTeX 命令）
+- 复制成功/失败会有右上角提示
 
-\!\[feature X\]\(images/feature-x.png\)
+## 安装方式（开发者模式）
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+1. 打开 Edge，进入 `edge://extensions/`
+2. 打开右上角“开发人员模式”
+3. 点击“加载解压缩的扩展”
+4. 选择当前目录：
 
-## Requirements
+```text
+e:\新学习文件\学习文件\论文\针钩磨损\论文撰写\自动复制latex脚本
+```
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+## 使用方式
 
-## Extension Settings
+1. 打开任意普通网页（`http/https` 页面）
+2. 选中你要复制的文字/公式
+3. 点击右上角悬浮球 `TeX`
+4. 去 Word 粘贴（建议在公式输入环境中粘贴）
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+## 文件结构
 
-For example:
+- `manifest.json`: 扩展声明（MV3）
+- `content.js`: 悬浮球、拖动、选区提取、LaTeX 转换、复制逻辑
+- `content.css`: 悬浮球与提示样式
 
-This extension contributes the following settings:
+## 说明
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+- 浏览器安全限制下，`chrome://`、扩展商店页、部分内置页无法注入脚本，这是正常现象。
+- Word 对 LaTeX 的支持是“子集”，个别复杂命令仍可能需要手工微调。
